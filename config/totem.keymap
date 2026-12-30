@@ -80,12 +80,13 @@
         nav_layer {
             label = "NAV";
             // Hold left Tab/NAV. A/S/D/F: previous window, next window, previous tab, next tab.
-            // Top left: undo/cut/copy/paste/redo. Hold Alt on Z and tap Tab on X to cycle windows.
+            // Top left: undo/cut/copy/paste/redo. G closes the current window (Alt+F4).
+            // I/J/K/L are Up/Left/Down/Right. Hold Alt on Z and tap Tab on X to cycle windows.
 
             bindings = <
-          &kp LC(Z)        &kp LC(X)          &kp LC(C)          &kp LC(V)    &kp LC(Y)  &kp HOME    &kp PG_DN    &kp PG_UP    &kp END     &kp DEL
-          &kp LS(LA(TAB))  &kp LA(TAB)        &kp LS(LC(TAB))    &kp LC(TAB) &kp RA(U)  &kp LEFT    &kp DOWN     &kp UP       &kp RIGHT   &trans
-&trans    &kp LALT         &kp TAB            &kp RA(A)          &kp RA(S)    &kp RA(O)  &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV  &kp C_NEXT  &trans
+          &kp LC(Z)        &kp LC(X)          &kp LC(C)          &kp LC(V)    &kp LC(Y)   &kp HOME    &trans       &kp UP       &kp END     &kp DEL
+          &kp LS(LA(TAB))  &kp LA(TAB)        &kp LS(LC(TAB))    &kp LC(TAB) &kp LA(F4)  &trans      &kp LEFT     &kp DOWN     &kp RIGHT   &trans
+&trans    &kp LALT         &kp TAB            &trans             &trans      &trans      &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV  &kp C_NEXT  &trans
                                                         &trans     &trans     &trans     &mo ADJ     &kp C_PP     &trans
             >;
         };
@@ -114,7 +115,7 @@
 
             bindings = <
         &sys_reset   &bt BT_CLR  &out OUT_TOG  &trans  &out OUT_USB  &out OUT_BLE  &kp F7  &kp F8  &kp F9  &kp F12
-        &bootloader  &bt BT_NXT  &trans        &trans  &trans    &trans  &kp F4  &kp F5  &kp F6  &kp F11
+        &bootloader  &bt BT_NXT  &kp PG_UP     &kp PG_DN  &trans    &trans  &kp F4  &kp F5  &kp F6  &kp F11
 &trans  &trans       &bt BT_PRV  &trans        &trans  &trans    &trans  &kp F1  &kp F2  &kp F3  &kp F10  &trans
                                  &trans        &trans  &trans    &trans  &trans  &trans
             >;
