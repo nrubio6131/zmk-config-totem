@@ -23,6 +23,18 @@
 #define TVP2 5
 
 / {
+    behaviors {
+        n_enye: n_enye {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "N / Enye";
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <180>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
@@ -65,12 +77,13 @@
         base_layer {
             label = "BASE";
             // QWERTY; Space and Enter on both hands, dedicated Ctrl/Shift/Backspace.
+            // Tap N for n; hold N for AltGr+N (Enye with US International on Windows).
             // Thumbs: Enter, Tab/NAV, Space | Space, Esc/SYM, Enter.
 
             bindings = <
           &kp Q      &kp W      &kp E      &kp R      &kp T       &kp Y      &kp U      &kp I      &kp O      &kp P
           &kp A      &kp S      &kp D      &kp F      &kp G       &kp H      &kp J      &kp K      &kp L      &kp RSHFT
-&kp LCTRL  &kp Z      &kp X      &kp C      &kp V      &kp B       &kp N      &kp M      &kp COMMA  &kp DOT    &kp FSLH  &kp BSPC
+&kp LCTRL  &kp Z      &kp X      &kp C      &kp V      &kp B       &n_enye RA(N) N  &kp M      &kp COMMA  &kp DOT    &kp FSLH  &kp BSPC
                                  &kp RET    &lt NAV TAB  &kp SPACE   &kp SPACE  &lt SYM ESC  &kp RET
             >;
         };
@@ -96,13 +109,14 @@
         sim_layer {
             label = "SYM";
             // Hold right Esc/SYM. Symbols on the left and numpad on the right.
+            // SYM+N sends Enye; keypad 1 moves to the left Enter thumb in SYM.
             // Semicolon is here because BASE uses its position for dedicated Shift.
 
             bindings = <
           &kp EXCL   &kp AT    &kp HASH  &kp DLLR  &kp PRCNT   &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_PLUS      &kp KP_MINUS
           &kp CARET  &kp AMPS  &kp ASTRK &kp LPAR  &kp RPAR    &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MULTIPLY  &kp EQUAL
-&kp UNDER &kp LBKT   &kp RBKT  &kp LBRC  &kp RBRC  &kp BSLH    &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_N0       &kp SEMI       &kp SQT
-                                 &trans  &gif      &mo ADJ     &trans      &trans     &trans
+&kp UNDER &kp LBKT   &kp RBKT  &kp LBRC  &kp RBRC  &kp BSLH    &kp RA(N)  &kp KP_N2  &kp KP_N3  &kp KP_N0       &kp SEMI       &kp SQT
+                                 &kp KP_N1  &gif    &mo ADJ     &trans      &trans     &trans
             >;
         };
 

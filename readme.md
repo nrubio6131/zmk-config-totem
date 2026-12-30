@@ -42,6 +42,12 @@ The physical layout, new combos and new behaviors still require editing the firm
 Once you save changes in Studio, later `.keymap` edits require **Restore Stock Settings**
 in Studio to take effect on the keyboard.
 
+The base-layer N key is a hold-tap: tap for `n`, hold for Right Alt + N (`ñ` with
+Windows US International). SYM + N sends the same shortcut without a hold. The
+keypad `1` is on the left Enter thumb while SYM is held. If the N hold-tap feels
+slow, replace its binding with a plain `N` key in Studio. Changing the hold-tap
+timing itself requires editing `config/totem.keymap` and rebuilding the firmware.
+
 ## BLUETOOTH
 
 The firmware uses +8 dBm radio transmit power to help weak host or split-half links.
