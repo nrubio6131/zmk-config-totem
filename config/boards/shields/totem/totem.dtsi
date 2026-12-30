@@ -5,11 +5,61 @@
  */
 
 #include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
 
 / {
     chosen {
         zmk,kscan = &kscan0;
-        zmk,matrix_transform = &default_transform;
+        zmk,physical-layout = &totem_layout;
+    };
+
+    totem_layout: totem_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "TOTEM";
+        transform = <&default_transform>;
+        keys =
+            // Top row: left, then right.
+            <&key_physical_attrs 100 100  100  35 0 0 0>,
+            <&key_physical_attrs 100 100  205  10 0 0 0>,
+            <&key_physical_attrs 100 100  310   0 0 0 0>,
+            <&key_physical_attrs 100 100  415  10 0 0 0>,
+            <&key_physical_attrs 100 100  520  35 0 0 0>,
+            <&key_physical_attrs 100 100  820  35 0 0 0>,
+            <&key_physical_attrs 100 100  925  10 0 0 0>,
+            <&key_physical_attrs 100 100 1030   0 0 0 0>,
+            <&key_physical_attrs 100 100 1135  10 0 0 0>,
+            <&key_physical_attrs 100 100 1240  35 0 0 0>,
+            // Home row.
+            <&key_physical_attrs 100 100  100 140 0 0 0>,
+            <&key_physical_attrs 100 100  205 115 0 0 0>,
+            <&key_physical_attrs 100 100  310 105 0 0 0>,
+            <&key_physical_attrs 100 100  415 115 0 0 0>,
+            <&key_physical_attrs 100 100  520 140 0 0 0>,
+            <&key_physical_attrs 100 100  820 140 0 0 0>,
+            <&key_physical_attrs 100 100  925 115 0 0 0>,
+            <&key_physical_attrs 100 100 1030 105 0 0 0>,
+            <&key_physical_attrs 100 100 1135 115 0 0 0>,
+            <&key_physical_attrs 100 100 1240 140 0 0 0>,
+            // Outer keys and bottom row.
+            <&key_physical_attrs 100 100    0 250 0 0 0>,
+            <&key_physical_attrs 100 100  100 245 0 0 0>,
+            <&key_physical_attrs 100 100  205 220 0 0 0>,
+            <&key_physical_attrs 100 100  310 210 0 0 0>,
+            <&key_physical_attrs 100 100  415 220 0 0 0>,
+            <&key_physical_attrs 100 100  520 245 0 0 0>,
+            <&key_physical_attrs 100 100  820 245 0 0 0>,
+            <&key_physical_attrs 100 100  925 220 0 0 0>,
+            <&key_physical_attrs 100 100 1030 210 0 0 0>,
+            <&key_physical_attrs 100 100 1135 220 0 0 0>,
+            <&key_physical_attrs 100 100 1240 245 0 0 0>,
+            <&key_physical_attrs 100 100 1340 250 0 0 0>,
+            // Left thumbs, then right thumbs.
+            <&key_physical_attrs 100 100  385 335 0 0 0>,
+            <&key_physical_attrs 100 100  490 345 0 0 0>,
+            <&key_physical_attrs 100 100  595 355 0 0 0>,
+            <&key_physical_attrs 100 100  745 355 0 0 0>,
+            <&key_physical_attrs 100 100  850 345 0 0 0>,
+            <&key_physical_attrs 100 100  955 335 0 0 0>;
     };
 
     default_transform: keymap_transform_0 {

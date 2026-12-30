@@ -26,5 +26,25 @@ TOTEM is a 38 key column-staggered split keyboard running [ZMK](https://zmk.dev/
 - scroll down and unzip the `firmware.zip` archive that contains the latest firmware
 - connect the left half of the TOTEM to your PC, press reset twice
 - the keyboard should now appear as a mass storage device
-- drag'n'drop the `totem_left-seeeduino_xiao_ble-zmk.uf2` file from the archive onto the storage device
-- repeat this process with the right half and the `totem_right-seeeduino_xiao_ble-zmk.uf2` file.
+- drag'n'drop the `totem_left-xiao_ble-zmk.uf2` file from the archive onto the storage device
+- repeat this process with the right half and the `totem_right-xiao_ble-zmk.uf2` file.
+
+## ZMK STUDIO
+
+The left-half firmware enables ZMK Studio over USB. After flashing the new firmware,
+connect the left half by USB and open [ZMK Studio](https://zmk.studio/) in Chrome or Edge.
+Editing is always unlocked. If USB is not the selected output, hold the left Tab/NAV
+thumb key and the right Space thumb key to enter ADJ, then press the left top-row T
+position to select USB output.
+
+Studio can change key assignments and layer names while the keyboard is running.
+The physical layout, new combos and new behaviors still require editing the firmware.
+Once you save changes in Studio, later `.keymap` edits require **Restore Stock Settings**
+in Studio to take effect on the keyboard.
+
+## BLUETOOTH
+
+The firmware uses +8 dBm radio transmit power to help weak host or split-half links.
+The build also includes a `settings_reset` image for recovering broken pairings.
+Flashing that image clears stored Bluetooth pairings and other settings; use it only
+when necessary, then flash normal firmware to both halves and pair again.
