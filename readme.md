@@ -53,9 +53,19 @@ number cluster: F7-F9 above F4-F6 above F1-F3, with F12/F11/F10 beside them.
 F1 is also on the left Enter thumb, matching the `1` location on SYM. The
 far-right top-row P position selects Bluetooth output; left top-row T selects USB.
 
+NAV + C opens the Windows screen snipping tool (Win + Shift + S), reachable
+with the left hand while the right hand stays on the mouse.
+
 ## BLUETOOTH
 
 The firmware uses +8 dBm radio transmit power to help weak host or split-half links.
 The build also includes a `settings_reset` image for recovering broken pairings.
 Flashing that image clears stored Bluetooth pairings and other settings; use it only
 when necessary, then flash normal firmware to both halves and pair again.
+
+The left/central build fetches the right/peripheral battery level and exposes
+both levels over Bluetooth. Windows may still show only the left battery in its
+standard settings. A compatible app such as
+[ZMK Battery Center](https://github.com/kot149/zmk-battery-center) can display
+both while the keyboard is connected by Bluetooth. After building, only the left
+half needs its new firmware for this setting.

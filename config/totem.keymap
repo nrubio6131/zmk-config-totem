@@ -94,12 +94,13 @@
             label = "NAV";
             // Hold left Tab/NAV. A/S/D/F: previous window, next window, previous tab, next tab.
             // Top left: undo/cut/copy/paste/redo. G closes the current window (Alt+F4).
-            // I/J/K/L are Up/Left/Down/Right. Hold Alt on Z and tap Tab on X to cycle windows.
+            // I/J/K/L are Up/Left/Down/Right. NAV+C opens Windows screen snipping.
+            // Hold Alt on Z and tap Tab on X to cycle windows.
 
             bindings = <
           &kp LC(Z)        &kp LC(X)          &kp LC(C)          &kp LC(V)    &kp LC(Y)   &kp HOME    &trans       &kp UP       &kp END     &kp DEL
           &kp LS(LA(TAB))  &kp LA(TAB)        &kp LS(LC(TAB))    &kp LC(TAB) &kp LA(F4)  &trans      &kp LEFT     &kp DOWN     &kp RIGHT   &trans
-&trans    &kp LALT         &kp TAB            &trans             &trans      &trans      &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV  &kp C_NEXT  &trans
+&trans    &kp LALT         &kp TAB            &kp LG(LS(S))      &trans      &trans      &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV  &kp C_NEXT  &trans
                                                         &trans     &trans     &trans     &mo ADJ     &kp C_PP     &trans
             >;
         };
