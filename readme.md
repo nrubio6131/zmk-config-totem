@@ -48,6 +48,11 @@ keypad `1` is on the left Enter thumb while SYM is held. If the N hold-tap feels
 slow, replace its binding with a plain `N` key in Studio. Changing the hold-tap
 timing itself requires editing `config/totem.keymap` and rebuilding the firmware.
 
+On ADJ (hold NAV and the right Space thumb), the right-hand F keys follow the
+number cluster: F7-F9 above F4-F6 above F1-F3, with F12/F11/F10 beside them.
+F1 is also on the left Enter thumb, matching the `1` location on SYM. The
+far-right top-row P position selects Bluetooth output; left top-row T selects USB.
+
 ## BLUETOOTH
 
 The firmware uses +8 dBm radio transmit power to help weak host or split-half links.

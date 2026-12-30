@@ -124,14 +124,15 @@
 
         adjust_layer {
             label = "ADJ";
-            // Hold NAV and the right Space thumb. Top-left T selects USB output;
-            // Y selects Bluetooth output. Studio does not require unlocking.
+            // Hold NAV and the right Space thumb. T selects USB; far-right P selects BLE.
+            // F7/F8/F9, F4/F5/F6, F1/F2/F3 follow the numeric cluster.
+            // F12/F11/F10 sit next to F9/F6/F3. F1 is also on the left Enter thumb.
 
             bindings = <
-        &sys_reset   &bt BT_CLR  &out OUT_TOG  &trans  &out OUT_USB  &out OUT_BLE  &kp F7  &kp F8  &kp F9  &kp F12
-        &bootloader  &bt BT_NXT  &kp PG_UP     &kp PG_DN  &trans    &trans  &kp F4  &kp F5  &kp F6  &kp F11
-&trans  &trans       &bt BT_PRV  &trans        &trans  &trans    &trans  &kp F1  &kp F2  &kp F3  &kp F10  &trans
-                                 &trans        &trans  &trans    &trans  &trans  &trans
+        &sys_reset   &bt BT_CLR  &out OUT_TOG  &trans     &out OUT_USB  &kp F7  &kp F8  &kp F9  &kp F12  &out OUT_BLE
+        &bootloader  &bt BT_NXT  &kp PG_UP     &kp PG_DN  &trans        &kp F4  &kp F5  &kp F6  &kp F11  &trans
+&trans  &trans       &bt BT_PRV  &trans        &trans     &trans        &kp F1  &kp F2  &kp F3  &kp F10  &trans  &trans
+                                 &kp F1       &trans     &trans        &trans  &trans  &trans
             >;
         };
 
