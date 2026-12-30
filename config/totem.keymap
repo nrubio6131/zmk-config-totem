@@ -46,7 +46,9 @@
 
         combo_tvp {
             timeout-ms = <100>;
+
             // S + D + F in the QWERTY base layer.
+
             key-positions = <11 12 13>;
             bindings = <&tog TVP1>;
         };
@@ -76,15 +78,16 @@
 
         base_layer {
             label = "BASE";
+
             // QWERTY; Space and Enter on both hands, dedicated Ctrl/Shift/Backspace.
             // Tap N for n; hold N for AltGr+N (Enye with US International on Windows).
             // Thumbs: Enter, Tab/NAV, Space | Space, Esc/SYM, Enter.
 
             bindings = <
-          &kp Q      &kp W      &kp E      &kp R      &kp T       &kp Y      &kp U      &kp I      &kp O      &kp P
-          &kp A      &kp S      &kp D      &kp F      &kp G       &kp H      &kp J      &kp K      &kp L      &kp RSHFT
-&kp LCTRL  &kp Z      &kp X      &kp C      &kp V      &kp B       &n_enye RA(N) N  &kp M      &kp COMMA  &kp DOT    &kp FSLH  &kp BSPC
-                                 &kp RET    &lt NAV TAB  &kp SPACE   &kp SPACE  &lt SYM ESC  &kp RET
+           &kp Q  &kp W  &kp E    &kp R        &kp T        &kp Y            &kp U        &kp I      &kp O    &kp P
+           &kp A  &kp S  &kp D    &kp F        &kp G        &kp H            &kp J        &kp K      &kp L    &kp RSHFT
+&kp LCTRL  &kp Z  &kp X  &kp C    &kp V        &kp B        &n_enye RA(N) N  &kp M        &kp COMMA  &kp DOT  &kp FSLH   &kp BSPC
+                         &kp RET  &lt NAV TAB  &kp SPACE    &kp SPACE        &lt SYM ESC  &kp RET
             >;
         };
 
@@ -92,16 +95,17 @@
 
         nav_layer {
             label = "NAV";
+
             // Hold left Tab/NAV. A/S/D/F: previous window, next window, previous tab, next tab.
             // Top left: undo/cut/copy/paste/redo. G closes the current window (Alt+F4).
             // I/J/K/L are Up/Left/Down/Right. NAV+C opens Windows screen snipping.
             // Hold Alt on Z and tap Tab on X to cycle windows.
 
             bindings = <
-          &kp LC(Z)        &kp LC(X)          &kp LC(C)          &kp LC(V)    &kp LC(Y)   &kp HOME    &trans       &kp UP       &kp END     &kp DEL
-          &kp LS(LA(TAB))  &kp LA(TAB)        &kp LS(LC(TAB))    &kp LC(TAB) &kp LA(F4)  &trans      &kp LEFT     &kp DOWN     &kp RIGHT   &trans
-&trans    &kp LALT         &kp TAB            &kp LG(LS(S))      &trans      &trans      &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV  &kp C_NEXT  &trans
-                                                        &trans     &trans     &trans     &mo ADJ     &kp C_PP     &trans
+        &kp LC(Z)        &kp LC(X)    &kp LC(C)        &kp LC(V)      &kp LC(Y)     &kp HOME    &trans        &kp UP        &kp END     &kp DEL
+        &kp LS(LA(TAB))  &kp LA(TAB)  &kp LS(LC(TAB))  &kp LC(TAB)    &kp LA(F4)    &trans      &kp LEFT      &kp DOWN      &kp RIGHT   &trans
+&trans  &kp LALT         &kp TAB      &kp LG(LS(S))    &kp RIGHT_GUI  &trans        &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_PREV  &kp C_NEXT  &trans
+                                      &trans           &trans         &trans        &mo ADJ     &kp C_PP      &trans
             >;
         };
 
@@ -109,15 +113,16 @@
 
         sim_layer {
             label = "SYM";
+
             // Hold right Esc/SYM. Symbols on the left and numpad on the right.
             // SYM+N sends Enye; keypad 1 moves to the left Enter thumb in SYM.
             // Semicolon is here because BASE uses its position for dedicated Shift.
 
             bindings = <
-          &kp EXCL   &kp AT    &kp HASH  &kp DLLR  &kp PRCNT   &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_PLUS      &kp KP_MINUS
-          &kp CARET  &kp AMPS  &kp ASTRK &kp LPAR  &kp RPAR    &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MULTIPLY  &kp EQUAL
-&kp UNDER &kp LBKT   &kp RBKT  &kp LBRC  &kp RBRC  &kp BSLH    &kp RA(N)  &kp KP_N2  &kp KP_N3  &kp KP_N0       &kp SEMI       &kp SQT
-                                 &kp KP_N1  &gif    &mo ADJ     &trans      &trans     &trans
+           &kp EXCL   &kp AT    &kp HASH   &kp DLLR  &kp PRCNT    &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_PLUS      &kp KP_MINUS
+           &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MULTIPLY  &kp EQUAL
+&kp UNDER  &kp LBKT   &kp RBKT  &kp LBRC   &kp RBRC  &kp BSLH     &kp RA(N)  &kp KP_N2  &kp KP_N3  &kp KP_N0        &kp SEMI      &kp SQT
+                                &kp KP_N1  &gif      &mo ADJ      &trans     &trans     &trans
             >;
         };
 
@@ -125,15 +130,16 @@
 
         adjust_layer {
             label = "ADJ";
+
             // Hold NAV and the right Space thumb. T selects USB; far-right P selects BLE.
             // F7/F8/F9, F4/F5/F6, F1/F2/F3 follow the numeric cluster.
             // F12/F11/F10 sit next to F9/F6/F3. F1 is also on the left Enter thumb.
 
             bindings = <
-        &sys_reset   &bt BT_CLR  &out OUT_TOG  &trans     &out OUT_USB  &kp F7  &kp F8  &kp F9  &kp F12  &out OUT_BLE
-        &bootloader  &bt BT_NXT  &kp PG_UP     &kp PG_DN  &trans        &kp F4  &kp F5  &kp F6  &kp F11  &trans
-&trans  &trans       &bt BT_PRV  &trans        &trans     &trans        &kp F1  &kp F2  &kp F3  &kp F10  &trans  &trans
-                                 &kp F1       &trans     &trans        &trans  &trans  &trans
+        &sys_reset   &bt BT_CLR  &out OUT_TOG  &trans     &out OUT_USB    &kp F7  &kp F8  &kp F9  &kp F12  &out OUT_BLE
+        &bootloader  &bt BT_NXT  &kp PG_UP     &kp PG_DN  &trans          &kp F4  &kp F5  &kp F6  &kp F11  &trans
+&trans  &trans       &bt BT_PRV  &trans        &trans     &trans          &kp F1  &kp F2  &kp F3  &kp F10  &trans        &trans
+                                 &kp F1        &trans     &trans          &trans  &trans  &trans
             >;
         };
 
